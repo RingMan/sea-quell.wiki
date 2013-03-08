@@ -1,12 +1,12 @@
-## Installing Sequel
-If you haven't already done so, follow the instructions in the main [README](https://github.com/RingMan/sequel) file and come back here.
+## Installing Seaquell
+If you haven't already done so, follow the instructions in the main [README](https://github.com/RingMan/sea-quell) file and come back here.
 
 ## Creating Statements
 The **Statement** is the primary abstraction.  It represents a single SQL statement.  Individual statements
 can be grouped in two ways: they may be lumped in a **Statement Sequence** or wrapped in a **Transaction**.
 
-At its heart, `sequel` gives you a syntax for creating instances of SQL statements as simple values.
-Here's the "Hello, world" of *sequel*:
+At its heart, `seaquell` gives you a syntax for creating instances of SQL statements as simple values.
+Here's the "Hello, world" of *seaquell*:
 ```clojure
 (select :* (from :user))
 ```
@@ -34,9 +34,9 @@ statement to a string:
 The `do-sql` function calls `to-sql` on your statement internally before executing it.
 
 ## Specifying Statements
-Every statement is just a map with a `:statement` key.  Each kind of statement will have its own set of keys used to define it and rules for what values are permissible.
+Every statement is just a map with a `:sql-stmt` key.  Each kind of statement will have its own set of keys used to define it and rules for what values are permissible.
 
-Most `sequel` functions simply return a value representing
+Most `seaquell` functions simply return a value representing
 * a fragment of a statement
 * a complete statement
 * a sequence of statements
