@@ -40,6 +40,11 @@ The first argument to `select` is a single value specifying what field or fields
 ```
 ## Selecting Distinct Rows
 
+## Where Clause
+The `where` function accepts an [[expression|expressions]] as its argument.
+```clojure
+(where ...expr...)
+```
 ## Clauses
 * FROM
 * WHERE
