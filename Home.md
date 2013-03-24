@@ -43,4 +43,5 @@ Most `seaquell` functions simply return a value representing
 * a transaction
 
 To understand the internal specification of any given kind of statement, follow the links below.
+* [[Documentation Conventions | rep/conventions]]
 * [[Select | rep/select]]
