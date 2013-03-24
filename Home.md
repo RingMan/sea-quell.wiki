@@ -33,7 +33,7 @@ statement to a string:
 ```
 The `do-sql` function calls `to-sql` on your statement internally before executing it.
 
-## Specifying Statements
+## Representing Statements
 Every statement is just a map with a `:sql-stmt` key.  Each kind of statement will have its own set of keys used to define it and rules for what values are permissible.
 
 Most `seaquell` functions simply return a value representing
@@ -43,4 +43,4 @@ Most `seaquell` functions simply return a value representing
 * a transaction
 
 To understand the internal specification of any given kind of statement, follow the links below.
-* [[Select Map]]
+* [[Select | rep/select]]
