@@ -16,6 +16,13 @@ Since every library has to start somewhere, we'll start with the `select` statem
 * [[Select]]
 * [[Compound Select]]
 
+## Composing Statements
+TODO: give examples of building statements.  Show how the same functions
+that create statements ared used to modify them to derive a new statement.
+
+Link to a separate dedicated page that discusses some ideas for
+straight-forward editing.
+
 ## Executing Statements
 To execute a statement just call `do-sql` passing it as an argument.
 ```clojure
