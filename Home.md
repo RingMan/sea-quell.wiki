@@ -14,6 +14,7 @@ Calling `select` doesn't actually execute a SELECT query, it creates an internal
 
 Since every library has to start somewhere, we'll start with the `select` statement and add more over time.
 * [[Select]]
+* [[Compound Select]]
 
 ## Executing Statements
 To execute a statement just call `do-sql` passing it as an argument.
