@@ -17,11 +17,32 @@ Since every library has to start somewhere, we'll start with the `select` statem
 * [[Compound Select]]
 
 ## Composing Statements
-TODO: give examples of building statements.  Show how the same functions
-that create statements ared used to modify them to derive a new statement.
+Of course, one of the main reasons for treating SQL statements as data is so that you can manipulate them over time.
 
-Link to a separate dedicated page that discusses some ideas for
-straight-forward editing.
+Here's how to compose a select statement in `seaquell`.
+ 1. Create the base query with `select`
+ 2. Pass it to `select` to add new clauses or replace existing ones
+
+```clojure
+(def widgets (select :* (from :widget)))
+;; "SELECT * FROM widget;"
+(def cheap-widgets (select widgets (where [< :price 10])))
+;; "SELECT * FROM widget WHERE price < 10;"
+(def sorted-cheap-widgets (select cheap-widgets (order-by :price)))
+;; "SELECT * FROM widget WHERE price < 10 ORDER BY price;"
+(def some-sorted-cheap-widgets (select sorted-cheap-widgets (limit 3) (offset 5)))
+;; "SELECT * FROM widget WHERE price < 10 ORDER BY price LIMIT 3 OFFSET 5;"
+
+(def some-sorted-pricey-widgets (select some-sorted-cheap-widgets (where [> :price 100])))
+;; "SELECT * FROM widget WHERE price > 100 ORDER BY price LIMIT 3 OFFSET 5;"
+
+(def some-sorted-cheap-gadgets (select some-sorted-cheap-widgets (from :gadget)))
+;; "SELECT * FROM gadget WHERE price < 10 ORDER BY price LIMIT 3 OFFSET 5;"
+```
+As you can see, it's very natural to add or replace clauses. But what if you want to modify existing ones?
+For now, you'll have to know how statements are [[represented |rep/select]] and use the tools that Clojure already provides.
+
+Check out the [[Composing Statements]] page for more thoughts on this subject.
 
 ## Executing Statements
 To execute a statement just call `do-sql` passing it as an argument.
