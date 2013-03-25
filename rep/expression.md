@@ -43,20 +43,20 @@ For example:
 
 In Clojure, certain functions like `+` and `*` allow more than two arguments.  `Seaquell` supports the same idea:
 ```clojure
-(expr-to-sql [+ :a :b :c])
+=> (expr-to-sql [+ :a :b :c])
 "a + b + c"
 ```
 Relational operators with multiple arguments are usually joined by `AND`.
 ```clojure
-(expr-to-sql [> :a :b :c])
+=> (expr-to-sql [> :a :b :c])
 "a > b AND b > c"
 ```
 The exception is `not=`, which is joined by `OR` since we don't require that every value is distinct, only
 that the values are not all the same.  Thus, the two expressions below are equivalent.
 ```clojure
-(expr-to-sql [not= :a :b :c])
+=> (expr-to-sql [not= :a :b :c])
 "a <> b OR b <> c"
-(expr-to-sql [not [= :a :b :c]])
+=> (expr-to-sql [not [= :a :b :c]])
 "NOT (a = b AND b = c)"
 ```
 
@@ -75,11 +75,17 @@ Cast expressions look like function calls with two arguments: an expression and 
 => (expr-to-sql [:cast 5 :unsigned])
 "CAST(5 AS UNSIGNED)"
 ```
+Actually, you can use expression syntax for the type to perform more
+complicated casts.
+```clojure
+=> (expr-to-sql [:cast 5.6789 [:decimal 5 3]])
+"CAST(5.6789 AS DECIMAL(5, 3))"
+```
 
 ### Case
 Simple SQL CASE expressions are encoded in a Clojure `case` form:
 ```clojure
-(expr-to-sql '(case 2 3 "Three" 2 "Two" nil))
+=> (expr-to-sql '(case 2 3 "Three" 2 "Two" nil))
 "CASE 2 WHEN 3 THEN 'Three' WHEN 2 THEN 'Two' ELSE NULL END"
 ```
 
@@ -88,17 +94,17 @@ You can omit the last argument to leave out the ELSE part.
 ### Cond
 General SQL CASE expressions are encoded in a Clojure `cond` form:
 ```clojure
-(expr-to-sql '(cond (< n 10) "Small" (< n 100) "Big" :else "Huge" ))
+=> (expr-to-sql '(cond (< n 10) "Small" (< n 100) "Big" :else "Huge" ))
 "CASE WHEN n < 10 THEN 'Small' WHEN n < 100 THEN 'Big' ELSE 'Huge' END"
 ```
 
-Not how the idiomatic use of `:else` to define the optional ELSE part.
+Not the idiomatic use of `:else` to define the optional ELSE part.
 
 ### Exists and Not Exists
 ```clojure
 => (def q (select :* :from :pet :where [= :name "fluffy"]))
 => (expr-to-sql [:exists q])
-"EXISTS(SELECT * FROM pet WHERE name = 'fluffy')"
+"EXISTS (SELECT * FROM pet WHERE name = 'fluffy')"
 ```
 
 Use `:not-exists` to test that a subquery would not return any rows.
@@ -121,21 +127,21 @@ In is actually treated like a binary operator.  But here are the three common wa
 ### Between and Not Between
 ```clojure
 => (expr-to-sql [:between :b :a :c])
-"a BETWEEN b AND c"
+"b BETWEEN a AND c"
 => (expr-to-sql [:not-between :e :a :c])
-"e NOT BETWEEN b AND c"
+"e NOT BETWEEN a AND c"
 ```
 
 ### Function Calls
 Any form where the first item is not recognized as a unary, binary, or special operator will be treated like a function call:
 ```clojure
-(expr-to-sql [:coalesce nil 4 true])
+=> (expr-to-sql [:coalesce nil 4 true])
 "COALESCE(NULL, 4, TRUE)"
 ```
 If the first argument to a function is the `distinct` symbol or function, it will be used as a function modifier.  Some SQL dialects
 allow this on aggregate functions.  For example:
 ```clojure
-(expr-to-sql [count distinct :owner])
+=> (expr-to-sql [count distinct :owner])
 "COUNT(DISTINCT owner)"
 ```
 
@@ -149,6 +155,6 @@ then the key will be inserted as the first argument to the predicate.
 
 For example:
 ```clojure
-(expr-to-sql '{pi (> 3.1), 20 (* 2 10), name "RingMan", age (between 30 50)})
+=> (expr-to-sql '{pi (> 3.1), 20 (* 2 10), name "RingMan", age (between 30 50)})
 "pi > 3.1 AND 20 = 2 * 10 AND name = 'RingMan' AND age BETWEEN 30 AND 50"
 ```
