@@ -38,18 +38,98 @@ The first argument to `select` is a single value specifying what field or fields
 (select [:name :owner] (from :pet))
 (select [:name :owner] (from :pet))
 ```
+Here's an example of multiple fields with aliases using two styles of syntax.
+```clojure
+=> (select$ [:name :as :n :owner (as :o)] :from :pet)
+"SELECT name AS n, owner AS o FROM pet;"
+```
+Expressions can also be used as fields and given aliases.
+```clojure
+=> (select$ [[count :*] :as :count] :from :event)
+"SELECT COUNT(*) AS count FROM event;"
+```
+So can scalar subqueries.
+```clojure
+=> (def q (select [[count :*]] :from :event))
+=> (select$ [q :as :events :name] :from :pet)
+"SELECT (SELECT COUNT(*) FROM event) AS events, name FROM pet;"
+```
 ## Selecting Distinct Rows
+There are other ways, but probably the easiest is to call `select-distinct` instead of `select`.
+```clojure
+(select-distinct :owner :from :pet)
+```
+## From Clause
+You've already seen how to select rows from a single table.  You can alias a table the same way you alias a field.
+```clojure
+=> (select$ :* (from :pet (as :p)))
+"SELECT * FROM pet AS p;"
+=>  (select$ :* (from :pet :as :p))
+"SELECT * FROM pet AS p;"
+```
+You can join a table to another.  This example shows the owner, pet name, and pet birthday for pets that had a birthday.
+```clojure
+  => (select$ [:owner :e.name :birth]
+#_=> (from :event :as :e (join :pet :as :p (on {:p.name :e.name})))
+#_=> (where {:type "birthday"}))
+"SELECT owner, e.name, birth
+ FROM event AS e JOIN pet AS p ON p.name = e.name
+ WHERE type = 'birthday';"
+```
 
 ## Where Clause
-The `where` function accepts an [[expression|expressions]] as its argument.
+The `where` function takes a boolean [[expression|expressions]].
 ```clojure
 (where ...expr...)
 ```
-## Clauses
-* FROM
-* WHERE
-* GROUP BY
-* HAVING
-* ORDER BY
-* LIMIT
-* OFFSET
+## Group By Clause
+The `group` function (since `group-by` conflicts with Clojure) takes one or more expressions to group by.
+```clojure
+(group ...expr1... ...expr2... ...)
+```
+Here's an example that counts the number of pets for each owner.
+```clojure
+=> (select$ [:owner [count :name] :as :pets] (from :pet) (group :owner))
+"SELECT owner, COUNT(name) AS pets FROM pet GROUP BY owner;"
+```
+## Having Clause
+The `having` function takes a boolean [[expression|expressions]].
+```clojure
+(having ...expr...)
+```
+This example limits the query above to just the owners with more than two pets
+```clojure
+=> (select$ [:owner [count :name] :as :pets] (from :pet) (group :owner) (having [> :pets 2]))
+"SELECT owner, COUNT(name) AS pets FROM pet GROUP BY owner HAVING pets > 2;"
+```
+
+## Order By Clause
+The `order-by` function takes one or more *order items*.  Each order item can be an expression (usually a field name)
+or the result of calling `asc` or `desc`.
+
+```clojure
+=> (def q (select [:owner :name] :from :pet))
+=> (select$ q (order-by :owner :name))
+"SELECT owner, name FROM pet ORDER BY owner, name;"
+=> (select$ q (order-by (desc :owner :name)))
+"SELECT owner, name FROM pet ORDER BY owner DESC, name DESC;"
+=> (select$ q (order-by (desc :owner) (asc :name)))
+"SELECT owner, name FROM pet ORDER BY owner DESC, name ASC;"
+```
+
+## Limit Clause
+The `limit` function takes an integral [[expression|expressions]].
+```clojure
+(limit 5)
+```
+There's also a two-argument form that accepts both the offset and the limit.
+```clojure
+(limit ...offset... ...limit...)
+```
+The argument ordering is based on SQLite's documentation.
+
+## Offset Clause
+The `offset` function takes an integral [[expression|expressions]].
+```clojure
+(offset 10)
+```
