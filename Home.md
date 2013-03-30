@@ -61,6 +61,14 @@ If you don't need to specify any parameters or save your query definition, the e
 ```clojure
 (select! :* (from :user))
 ```
+## Parameterizing Statements
+For now, `seaquell` doesn't automatically parameterize your query. To do so yourself, just use `:?` instead of a literal
+value. Then call `do-sql` with the actual parameter values:
+```clojure
+=> (def q (select [:name :owner] :from :pet :where {:name [:like :?] :species :?}))
+=> (do-sql q "%uff%" "dog")
+[{:owner "Harold", :name "Buffy"}]
+```
 ## Converting Statements
 Sometimes it's useful to see what SQL string your statement expands to. Use `to-sql` to convert a
 statement to a string:
