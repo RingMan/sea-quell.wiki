@@ -95,6 +95,11 @@ To understand the internal specification of any given kind of statement, follow 
 * [[Documentation Conventions | Documentation-Conventions]]
 * [[Select | Select-Statement-Representation]]
 
+## Learning Statements
+An excellent way to learn a new library is to see it in action. With that in mind, here
+are some answers to various [SQL Zoo](http://SQLZoo.net) tutorials:
+* [Select within Select](https://github.com/RingMan/sea-quell/blob/master/src/seaquell/zoo/select_within_select.clj)
+
 ## What's next?
 There's still a lot of work to do.  Select statements are coming along nicely. You
 can express some very complicated queries with a fairly intuitive syntax.
