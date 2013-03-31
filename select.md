@@ -67,6 +67,7 @@ You've already seen how to select rows from a single table.  You can alias a tab
 =>  (select$ :* (from :pet :as :p))
 "SELECT * FROM pet AS p;"
 ```
+## Joins
 You can join a table to another.  This example shows the owner, pet name, and pet birthday for pets that had a birthday.
 ```clojure
   => (select$ [:owner :e.name :birth]
@@ -76,7 +77,62 @@ You can join a table to another.  This example shows the owner, pet name, and pe
  FROM event AS e JOIN pet AS p ON p.name = e.name
  WHERE type = 'birthday';"
 ```
-
+### Sources
+There are three possible sources you can use in a join: a table, a subquery, or a nested join.
+```clojure
+;; join with another table
+(join :table)
+;; join with a subquery
+(def q (select :* :from :user))
+(join q)
+;; a nested join
+(join [:t1 (join :t2) (join :t3)])
+```
+### Aliases
+You can use table aliases in your joins. Here are the same joins from above with aliases.
+```clojure
+;; join with another table
+(join :table :as :t)
+;; join with a subquery
+(def q (select :* :from :user))
+(join q (as :users))
+;; a nested join
+(join [:t1 (join :t2) (join :t3)] :as :nested)
+```
+### Supported Operations
+You can use any of the following set of functions to do a join.
+```clojure
+'#{join, cross-join, inner-join, left-join, right-join, full-join
+  left-outer-join, right-outer-join, full-outer-join
+  natural-join, natural-cross-join, natural-inner-join
+  natural-left-join, natural-right-join, natural-full-join
+  natural-left-outer-join, natural-right-outer-join, natural-full-outer-join
+  straight-join}
+```
+If you require some other join flavor that isn't listed above, you can use `op` with a Clojure-style
+keyword:
+```clojure
+(join :t1 (op :dialect-specific-join))
+;; => DIALECT SPECIFIC JOIN t1
+```
+### On
+One way to specify join criteria is with `on` and a boolean [[expression|expressions]]
+```clojure
+=> (select$ :* (from :t0 (join :t1 (on [:and [= :f1 :t1.f1] [= :f2 :t2.f2]]))))
+"SELECT * FROM t0 JOIN t1 ON f1 = t1.f1 AND f2 = t2.f2;"
+```
+Here's the same query using an expression map (ala Korma) for the condition. These do work beautifully
+for boolean predicates.
+```clojure
+(select$ :* (from :t0 (join :t1 (on {:f1 :t1.f1 :f2 :t2.f2}))))
+"SELECT * FROM t0 JOIN t1 ON f1 = t1.f1 AND f2 = t2.f2;"
+```
+### Using
+If your dialect supports it, the above query can be expressed even more succintly with the `using` function.
+```clojure
+(select$ :* (from :t0 (join :t1 (using :f1 :f2))))
+"SELECT * FROM t0 JOIN t1 USING (f1, f2);"
+```
 ## Where Clause
 The `where` function takes a boolean [[expression|expressions]].
 ```clojure
