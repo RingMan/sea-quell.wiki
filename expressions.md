@@ -4,6 +4,8 @@ More complicated expressions are just Clojure values for which `sequential?` is 
 
 All the examples below show the output of `seaquell.to-sql/expr-to-sql`, which converts an expression to its equivalent SQL string.
 
+Ummm... Actually, this page is under construction. But [[this one | rep/expression]] might be more useful.
+
 ## Simple Expressions
 Keywords are used to refer to columns or tables or parameters.
 ```clojure
@@ -15,9 +17,14 @@ Strings are simply enclosed in single quotes. **NOTE:** use two consecutive sing
 => (expr-to-sql "Hello, y''all")
 "'Hello, y''all'"
 ```
+## Intervals
+The `interval` function helps you create an interval literal representing a relative amount of time, such as 5 days.
+```clojure
+=> (select$ [[+ [:now] (interval 5 :day)]])
+"SELECT NOW() + INTERVAL 5 DAY;"
+```
 ## Subqueries
 ## Unary Operators
-Unary operators are not implemented yet.
 ## Binary Operators
 ### Arithmetic Operators
 ### Relational Operators
