@@ -4,7 +4,7 @@ More complicated expressions are just Clojure values for which `sequential?` is 
 
 All the examples below show the output of `seaquell.to-sql/expr-to-sql`, which converts an expression to its equivalent SQL string.
 
-Ummm... Actually, this page is under construction. But [[this one | rep/expression]] might be more useful.
+Ummm... Actually, this page is under construction. But [[this one | rep-expression]] might be more useful.
 
 ## Simple Expressions
 Keywords are used to refer to columns or tables or parameters.

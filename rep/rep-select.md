@@ -22,7 +22,7 @@ For example:
 "SELECT * FROM users;"
 ```
 ## Fields
-`...field-list...` can be either a single field or a collection of fields.  Any single field can be an [[expression | rep/expression]]
+`...field-list...` can be either a single field or a collection of fields.  Any single field can be an [[expression | rep-expression]]
 or a field map:
 
 ```clojure
@@ -50,18 +50,18 @@ If supplied, `:as` defines a table alias for the source.
 If present, `:using` can be a single field name or a collection of them. In a *join* map, `:on` and `:using` are mutually exclusive.
 
 ## WHERE Clause
-`...expr...` can be any valid boolean [[expression | rep/expression]]
+`...expr...` can be any valid boolean [[expression | rep-expression]]
 
 ## GROUP BY Clause
-`...expr-list...` can be either a single [[expression | rep/expression]] or a collection of expressions.
+`...expr-list...` can be either a single [[expression | rep-expression]] or a collection of expressions.
 Usually, each expression identifies a (possibly qualified) column to group by.
 
 ## HAVING Clause
-`...expr...` can be any valid boolean [[expression | rep/expression]]
+`...expr...` can be any valid boolean [[expression | rep-expression]]
 
 ## ORDER BY Clause
 `...order-item-list...` can be a single *order item* or a collection of them.  Any single *order item* can be an
-[[expression | rep/expression]] or an *order item* map:
+[[expression | rep-expression]] or an *order item* map:
 
 ```clojure
 {:expr ...expr-list... ;mandatory
@@ -69,7 +69,7 @@ Usually, each expression identifies a (possibly qualified) column to group by.
 ```
 
 ## LIMIT Clause
-`...expr...` can be any integral [[expression | rep/expression]]
+`...expr...` can be any integral [[expression | rep-expression]]
 
 ## OFFSET Clause
-`...expr...` can be any integral [[expression | rep/expression]]
+`...expr...` can be any integral [[expression | rep-expression]]

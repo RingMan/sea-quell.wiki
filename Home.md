@@ -40,7 +40,7 @@ Here's how to compose a select statement in `seaquell`.
 ;; "SELECT * FROM gadget WHERE price < 10 ORDER BY price LIMIT 3 OFFSET 5;"
 ```
 As you can see, it's very natural to add or replace clauses. But what if you want to modify existing ones?
-For now, you'll have to know how statements are [[represented |rep/select]] and use the tools that Clojure already provides.
+For now, you'll have to know how statements are [[represented |rep-select]] and use the tools that Clojure already provides.
 
 Check out the [[Composing Statements]] page for more thoughts on this subject.
 
@@ -92,8 +92,8 @@ Most `seaquell` functions simply return a value representing
 * a transaction
 
 To understand the internal specification of any given kind of statement, follow the links below.
-* [[Documentation Conventions | rep/conventions]]
-* [[Select | rep/select]]
+* [[Documentation Conventions | rep-conventions]]
+* [[Select | rep-select]]
 
 ## What's next?
 There's still a lot of work to do.  Select statements are coming along nicely. You
