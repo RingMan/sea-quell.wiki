@@ -99,6 +99,7 @@ To understand the internal specification of any given kind of statement, follow 
 An excellent way to learn a new library is to see it in action. With that in mind, here
 are some answers to various [SQL Zoo](http://SQLZoo.net) tutorials:
 * [Select within Select](https://github.com/RingMan/sea-quell/blob/master/src/seaquell/zoo/select_within_select.clj)
+* [Joins](https://github.com/RingMan/sea-quell/blob/master/src/seaquell/zoo/join.clj)
 
 ## What's next?
 There's still a lot of work to do.  Select statements are coming along nicely. You
