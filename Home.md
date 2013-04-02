@@ -94,6 +94,9 @@ Most `seaquell` functions simply return a value representing
 To understand the internal specification of any given kind of statement, follow the links below.
 * [[Documentation Conventions | Documentation-Conventions]]
 * [[Select | Select-Statement-Representation]]
+* [[Delete | Delete-Statement-Representation]] (proposed)
+* [[Insert | Insert-Statement-Representation]] (proposed)
+* [[Update | Update-Statement-Representation]] (proposed)
 
 ## Learning Statements
 An excellent way to learn a new library is to see it in action. With that in mind, here
