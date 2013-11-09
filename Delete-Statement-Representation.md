@@ -1,20 +1,22 @@
-Design thoughts for structure of *delete* statement
+Below is a map showing the structure of a *delete* statement. The first two keys are required.
 
 ```clojure
 {:sql-stmt :delete
- :from ...source...
+ :source ...name...
+ :as ...name...
+ :indexed-by ...name-or-nil...
  :where ...expr...
  :order-by ...order-item-list...
  :limit ...expr...
  :offset ...expr...}
 ```
 ## FROM Clause
-`...source...` can be a *name* or a *join map* with a `:source` key and an optional
-`:indexed-by` key. Any other keys will be ignored.
-```clojure
-{:source ...name...
- :indexed-by ...name-or-nil...}
-```
+`...source...` is the table *name* (required)
+
+`...as...` is an optional alias
+
+`:indexed-by` is an optional index *name*
+
 Here's how `:indexed-by` would be used...
 ```clojure
 {:source :tbl}
