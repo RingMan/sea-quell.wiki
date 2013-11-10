@@ -1,21 +1,15 @@
-Design thoughts for structure of *insert* statement based on
+The structure of the *insert* statement is based on
 [SQLite syntax](http://www.sqlite.org/draft/lang_insert.html).
 
 ```clojure
 {:sql-stmt :insert
  :op ...sql-kw...
- :into ...name...
+ :source ...name...
  :columns ...col-list...
  :values ...values...}
 ```
-## Into
+## Source
 `...name...` is anything convertible to a table name, usually a keyword.
-
-As an alternative, `...source...` could be a *name* or a *join map* with just the `:source` key.
-Any other keys would be ignored.
-```clojure
-{:source ...name...}
-```
 ## Op
 The `:op` key can be anything convertible by `to-sql-keywords`. Syntax will be provided
 for at least these insert operations.
@@ -23,9 +17,6 @@ for at least these insert operations.
 #{:insert, :insert-or-rollback, :insert-or-abort, :insert-or-replace
   :insert-or-fail, :insert-or-ignore, :replace}
 ```
-Because `replace` is an option here, the use of an `:or` key as suggested for the
-[[update statement | Update Statement Representation]] won't work. Thus, a second reason
-for preferring the `:op` keyword is design symmetry between statements.
 ## Columns
 `...col-list...` can be a single column name or a collection of them. Any given column must be
 convertible to a column name (most commonly a keyword).
