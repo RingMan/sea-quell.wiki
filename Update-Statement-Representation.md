@@ -1,30 +1,30 @@
-Design thoughts for structure of *update* statement
+The map below shows the structure of the *update* statement. The `sql-stmt`, `op`, `source`
+and `set-cols` keys are required.
 
 ```clojure
 {:sql-stmt :update
  :op ...sql-kw...
- :into ...source...
- :set ...col-map...
+ :source ...name...
+ :indexed-by ...name-or-nil...
+ :set-cols ...col-map...
  :where ...expr...
  :order-by ...order-item-list...
  :limit ...expr...
  :offset ...expr...}
 ```
-## Into
-`...source...` can be a *name* or a *join map* with a `:source` key and an optional
-`:indexed-by` key. Any other keys will be ignored.
-```clojure
-{:source ...name...
- :indexed-by ...name-or-nil...}
-```
+## Source
+`...name...` is anything convertible to a table name, usually a keyword.
+## Indexed-by
+`:indexed-by` is anything convertible to an index name, usually a keyword.
+
 Here's how `:indexed-by` would be used...
 ```clojure
 {:source :tbl}
-;; FROM tbl
+;; UPDATE tbl
 {:source :tbl :indexed-by nil}
-;; FROM tbl NOT INDEXED
+;; UPDATE tbl NOT INDEXED
 {:source :tbl :indexed-by :ix}
-;; FROM tbl INDEXED BY ix
+;; UPDATE tbl INDEXED BY ix
 ```
 ## Op
 The `:op` key can be anything convertible by `to-sql-keywords`. Syntax will be provided
@@ -33,14 +33,8 @@ for at least these update operations.
 #{:update, :update-or-rollback, :update-or-abort, :update-or-replace
   :update-or-fail, :update-or-ignore}
 ```
-Another option would be to use an `:or` key with a value of `nil` or one of
-```clojure
-#{:rollback :abort :replace :fail :ignore}
-```
-The first option allows more flexibility across dialects. The alternative would work fine for SQLite.
-
-## Set
-The `:set` value must be a map from column names to values. The keys can be anything convertible
+## Set-cols
+The `:set-cols` value must be a map from column names to values. The keys can be anything convertible
 to a column name (most commonly a keyword). The values are [[expressions | Expression Representation]]
 ## Other Clauses
 The remaining clauses have the same meaning as in [[select statements | Select-Statement-Representation]].
