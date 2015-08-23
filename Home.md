@@ -13,6 +13,7 @@ Here's the "Hello, world" of *seaquell*:
 Calling `select` doesn't actually execute a SELECT query, it creates an internal representation of one.  Once the statement exists you can do something useful with it like convert it to a string or execute it.
 
 Since every library has to start somewhere, we'll start with the `select` statement and add more over time.
+
 * [[Select]]
 * [[Compound Select]]
 
@@ -20,6 +21,7 @@ Since every library has to start somewhere, we'll start with the `select` statem
 Of course, one of the main reasons for treating SQL statements as data is so that you can manipulate them over time.
 
 Here's how to compose a select statement in `seaquell`.
+
  1. Create the base query with `select`
  2. Pass it to `select` to add new clauses or replace existing ones
 
@@ -61,6 +63,7 @@ If you don't need to specify any parameters or save your query definition, the e
 ```clojure
 (select! :* (from :user))
 ```
+
 ## Parameterizing Statements
 For now, `seaquell` doesn't automatically parameterize your query. To do so yourself, just use `:?` instead of a literal
 value. Then call `do-sql` with the actual parameter values:
@@ -69,6 +72,7 @@ value. Then call `do-sql` with the actual parameter values:
 => (do-sql q "%uff%" "dog")
 [{:owner "Harold", :name "Buffy"}]
 ```
+
 ## Converting Statements
 Sometimes it's useful to see what SQL string your statement expands to. Use `to-sql` to convert a
 statement to a string:
@@ -86,12 +90,14 @@ Another way to define a select statement and convert it to a string in one step 
 Every statement is just a map with a `:sql-stmt` key.  Each kind of statement will have its own set of keys used to define it and rules for what values are permissible.
 
 Most `seaquell` functions simply return a value representing
+
 * a fragment of a statement
 * a complete statement
 * a sequence of statements
 * a transaction
 
 To understand the internal specification of any given kind of statement, follow the links below.
+
 * [[Documentation Conventions | Documentation-Conventions]]
 * [[Select | Select-Statement-Representation]]
 * [[Delete | Delete-Statement-Representation]] (proposed)
@@ -101,6 +107,7 @@ To understand the internal specification of any given kind of statement, follow 
 ## Learning Statements
 An excellent way to learn a new library is to see it in action. With that in mind, here
 are some answers to various [SQL Zoo](http://SQLZoo.net) tutorials:
+
 * [Select within Select](https://github.com/RingMan/sea-quell/blob/master/src/seaquell/zoo/select_within_select.clj)
 * [Joins](https://github.com/RingMan/sea-quell/blob/master/src/seaquell/zoo/join.clj)
 
@@ -109,6 +116,7 @@ There's still a lot of work to do.  Select statements are coming along nicely. Y
 can express some very complicated queries with a fairly intuitive syntax.
 
 Below are some of the things that are still missing:
+
 - Automatic parameter extraction
 - Automatic quoting for table and field identifiers
 - Comprehensive support for modifying existing queries. It's easy to completely
