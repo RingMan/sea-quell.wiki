@@ -1,5 +1,6 @@
 # Documentation Conventions
 I use a few simple conventions for documenting `seaquell`.  In particular, I use midje-style metaconstants.
+
 - `...expr...` is any [[expression | Expression-Representation]]
 - `...expr-list...` is a single [[expression | Expression-Representation]] or a collection of them
 - `...name...` is either a keyword, symbol, or string (anything you can call `name` on)
