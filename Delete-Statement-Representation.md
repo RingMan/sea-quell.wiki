@@ -10,6 +10,7 @@ Below is a map showing the structure of a *delete* statement. The first two keys
  :limit ...expr...
  :offset ...expr...}
 ```
+
 ## FROM Clause
 `...source...` is the table *name* (required)
 
