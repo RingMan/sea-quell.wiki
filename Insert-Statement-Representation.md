@@ -8,8 +8,10 @@ The structure of the *insert* statement is based on
  :columns ...col-list...
  :values ...values...}
 ```
+
 ## Source
 `...name...` is anything convertible to a table name, usually a keyword.
+
 ## Op
 The `:op` key can be anything convertible by `to-sql-keywords`. Syntax will be provided
 for at least these insert operations.
@@ -17,9 +19,11 @@ for at least these insert operations.
 #{:insert, :insert-or-rollback, :insert-or-abort, :insert-or-replace
   :insert-or-fail, :insert-or-ignore, :replace}
 ```
+
 ## Columns
 `...col-list...` can be a single column name or a collection of them. Any given column must be
 convertible to a column name (most commonly a keyword).
+
 ## Values
 `...values...` is either the keyword `:default`,
 a [[select statement | Select Statement Representation]], or a collection of rows where each row
