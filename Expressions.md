@@ -17,21 +17,34 @@ Strings are simply enclosed in single quotes. **NOTE:** use two consecutive sing
 => (expr-to-sql "Hello, y''all")
 "'Hello, y''all'"
 ```
+
 ## Intervals
 The `interval` function helps you create an interval literal representing a relative amount of time, such as 5 days.
 ```clojure
 => (select$ [[+ [:now] (interval 5 :day)]])
 "SELECT NOW() + INTERVAL 5 DAY;"
 ```
+
 ## Subqueries
+
 ## Unary Operators
+
 ## Binary Operators
+
 ### Arithmetic Operators
+
 ### Relational Operators
+
 ### BETWEEN operator
+
 ### IN operator
+
 ## Equality Maps
+
 ## Functions
+
 ## CASE Expressions
+
 ### Using `case` Form
+
 ### Using `cond` Form
