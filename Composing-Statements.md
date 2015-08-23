@@ -41,6 +41,7 @@ the query in the first place.
 => (select$ q (where [< :qty 10]) (order-by :qty) (limit 5))
 "SELECT * FROM t WHERE qty < 10 ORDER BY qty LIMIT 5;"
 ```
+
 ## Removing Clauses
 To delete clauses from a query, use `dissoc`, `rm-clauses`, or `rm-parts`.
 ```clojure
@@ -50,6 +51,7 @@ To delete clauses from a query, use `dissoc`, `rm-clauses`, or `rm-parts`.
 => (select$ (dissoc q :limit :offset))
 "SELECT * FROM t WHERE price > 20;"
 ```
+
 ## Editing Whole Clauses
 Use one of the `edit-<clause>` functions to update a clause as a function of the existing one.
 These functions work just like `update-in`. This is most useful for `limit` and `offset`.
@@ -58,6 +60,7 @@ These functions work just like `update-in`. This is most useful for `limit` and 
 => (select$ q (edit-offset + 20) (edit-where dissoc :qty))
 "SELECT * FROM t WHERE price > 20 LIMIT 5 OFFSET 30;"
 ```
+
 ## Editing Boolean Predicates
 ```clojure
 => (def q (select :* (from :t) (where [> :price 20])))
@@ -71,5 +74,6 @@ true
 => (= qx (select q (xor-where [< :qty 100])))
 true
 ```
+
 ## More Docs to Come...
 Look at `seaquell/core.clj` for what's available
