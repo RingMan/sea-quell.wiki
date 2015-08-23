@@ -8,12 +8,14 @@ The simplest expressions are just Clojure literals
 => (map expr-to-sql [nil 5 6.7 :tbl.fld true false "hi"])
 ("NULL" "5" "6.7" "tbl.fld" "TRUE" "FALSE" "'hi'")
 ```
+
 ### Intervals
 Time intervals are represented by an *interval* map:
 ```clojure
 {:interval ...expr...
  :units ...name...}
 ```
+
 ## Subqueries
 A select statement can also be used as an expression.  Depending on its context, it may need to be a *scalar subquery*
 or a *vector subquery*.  When used as subqueries, select statements are parenthesized:
