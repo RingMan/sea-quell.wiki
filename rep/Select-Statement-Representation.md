@@ -21,6 +21,7 @@ For example:
 => (to-sql {:sql-stmt :select, :from :users})
 "SELECT * FROM users;"
 ```
+
 ## Fields
 `...field-list...` can be either a single field or a collection of fields.  Any single field can be an [[expression | Expression-Representation]]
 or a field map:
