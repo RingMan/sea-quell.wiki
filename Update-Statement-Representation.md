@@ -12,8 +12,10 @@ and `set-cols` keys are required.
  :limit ...expr...
  :offset ...expr...}
 ```
+
 ## Source
 `...name...` is anything convertible to a table name, usually a keyword.
+
 ## Indexed-by
 `:indexed-by` is anything convertible to an index name, usually a keyword.
 
@@ -26,6 +28,7 @@ Here's how `:indexed-by` would be used...
 {:source :tbl :indexed-by :ix}
 ;; UPDATE tbl INDEXED BY ix
 ```
+
 ## Op
 The `:op` key can be anything convertible by `to-sql-keywords`. Syntax will be provided
 for at least these update operations.
@@ -33,9 +36,11 @@ for at least these update operations.
 #{:update, :update-or-rollback, :update-or-abort, :update-or-replace
   :update-or-fail, :update-or-ignore}
 ```
+
 ## Set-cols
 The `:set-cols` value must be a map from column names to values. The keys can be anything convertible
 to a column name (most commonly a keyword). The values are [[expressions | Expression Representation]]
+
 ## Other Clauses
 The remaining clauses have the same meaning as in [[select statements | Select-Statement-Representation]].
 
