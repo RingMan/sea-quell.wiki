@@ -1,0 +1,87 @@
+= Connecting to a SQLite Database
+
+This is just a quick article on how to connect to a SQLite database, either in-memory or on disk.
+
+== Add a JDBC Driver to Your Project File
+
+ [org.xerial/sqlite-jdbc "3.30.1"]
+
+== Optionally add clojure.java.jdbc dependency
+
+ [org.clojure/java.jdbc "0.7.11"]
+
+== Define the Connection
+
+Below is a connection map for an on-disk database. Just set the `subname` key to the full path to the database. Use a path appropriate for your OS.
+
+ (def sq3
+   {:classname "org.sqlite.JDBC", :subprotocol "sqlite", :subname "/path/to/my/sqlite.db"})
+
+To use an in-memory database, set the `subname` key to the value `":memory:"`.
+
+ (def sq3 {:classname "org.sqlite.JDBC", :subprotocol "sqlite", :subname ":memory:"})
+
+== Use the Connection
+
+Here is an example REPL session using the connection spec defined above.
+
+ user=> (require '[clojure.java.jdbc :as jdbc])
+ nil
+ user=> (jdbc/query sq3 ["select 'hello, world' as hi"])
+ ({:hi "hello, world"})
+ user=> (jdbc/query sq3 ["select 'hello, ' || ? as hi" "world"])
+ ({:hi "hello, world"})
+
+Using the seaquell DSL:
+
+ user=> (require '[seaquell.core :refer :all])
+ nil
+ user=> (select! ["hello, world" :as :hi] (db sq3))
+ ({:hi "hello, world"})
+ user=> (select! ['(|| "hello " ?) :as :hi] (db sq3) (params "world"))
+ ({:hi "hello world"})
+
+NOTE: You must specify the db explicitly for every seaquell statement you execute.
+
+The above queries are fine for one liners. But for longer queries it's useful to bind the definition to a var and execute it later, mixing in the db and parameters.
+
+ user=> (def q (select ['(|| "hello " ?) :as :hi]))
+ #'user/q
+ user=> q
+ {:fields [{:as :hi :field (|| "hello " ?)}] :sql-stmt :select}
+
+Sometime later, you can render the query using one of three functions.
+
+ user=> (select$ q)
+ "SELECT 'hello ' || ? AS hi;"
+ user=> (sql$ q)
+ "SELECT 'hello ' || ? AS hi;"
+ user=> (to-sql q)
+ "SELECT 'hello ' || ? AS hi;"
+ user=> (= (select$ q) (sql$ q) (to-sql q))
+ true
+
+When you're ready, you can execute the query using one of three functions.
+
+ user=> (select! q (db sq3) (params "world"))
+ ({:hi "hello world"})
+ user=> (sql! q (db sq3) (params "world"))
+ ({:hi "hello world"})
+ user=> (do-sql q (db sq3) (params "world"))
+ ({:hi "hello world"})
+
+Of course, you can always specify the default `db` and `params` and override them later if you wish.
+
+ user=> (def q (select ['(|| "hello, " ?) :as :hi] (db sq3) (params "world")))
+ #'user/q
+ user=> q
+ {:db {:classname "org.sqlite.JDBC" :subname ":memory:" :subprotocol "sqlite"}
+  :fields [{:as :hi :field (|| "hello, " ?)}]
+  :params ["world"]
+  :sql-stmt :select}
+ user=> (select$ q)
+ "SELECT 'hello, ' || ? AS hi;"
+ user=> (select! q)
+ ({:hi "hello, world"})
+ user=> (select! q (params "universe"))
+ ({:hi "hello, universe"})
