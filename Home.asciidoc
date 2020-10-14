@@ -1,0 +1,9 @@
+== Seaquell WIKI
+
+NOTE: The official documentation for `seaquell` is now bundled with the source code.
+Start with the https://github.com/RingMan/sea-quell[README] and follow the links.
+
+This WIKI simply serves as an incubator for holding fragments of thought regarding further library development.
+Any content here is subject to change and may not ever make it into the codebase.
+It's just a scratchpad for recording some possible ideas.
+
